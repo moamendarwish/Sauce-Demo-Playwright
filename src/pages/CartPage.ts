@@ -17,6 +17,10 @@ export class CartPage {
     await this.productList.item(name).getByRole('button', { name: 'Remove' }).click();
   }
 
+  async checkout(): Promise<void> {
+    throw new Error('Not implemented');
+  }
+
   async continueShopping(): Promise<void> {
     await this.continueShoppingButton.click();
   }
