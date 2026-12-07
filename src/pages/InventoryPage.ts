@@ -20,12 +20,12 @@ export class InventoryPage {
     await this.sortDropdown.selectOption({ label: option });
   }
 
-  async addToCart(_name: string): Promise<void> {
-    throw new Error('Not implemented');
+  async addToCart(name: string): Promise<void> {
+    await this.productList.item(name).getByRole('button', { name: 'Add to cart' }).click();
   }
 
-  async removeFromCart(_name: string): Promise<void> {
-    throw new Error('Not implemented');
+  async removeFromCart(name: string): Promise<void> {
+    await this.productList.item(name).getByRole('button', { name: 'Remove' }).click();
   }
 
   async openProduct(name: string): Promise<void> {
