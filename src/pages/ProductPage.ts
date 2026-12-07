@@ -10,4 +10,8 @@ export class ProductPage {
     this.description = page.getByTestId('inventory-item-desc');
     this.price = page.getByTestId('inventory-item-price');
   }
+
+  async addToCart(): Promise<void> {
+    throw new Error('Not implemented');
+  }
 }
