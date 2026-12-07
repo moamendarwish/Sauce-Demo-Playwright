@@ -4,6 +4,6 @@ export class CheckoutCompletePage {
   readonly confirmation: Locator;
 
   constructor(readonly page: Page) {
-    this.confirmation = page.getByTestId('todo');
+    this.confirmation = page.getByRole('heading', { level: 2 });
   }
 }

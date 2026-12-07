@@ -7,9 +7,12 @@ export class CartPage {
 
   private readonly continueShoppingButton: Locator;
 
+  private readonly checkoutButton: Locator;
+
   constructor(readonly page: Page) {
     this.productList = new ProductListComponent(page);
     this.quantities = page.getByTestId('item-quantity');
+    this.checkoutButton = page.getByRole('button', { name: 'Checkout' });
     this.continueShoppingButton = page.getByRole('button', { name: 'Continue Shopping' });
   }
 
@@ -18,7 +21,7 @@ export class CartPage {
   }
 
   async checkout(): Promise<void> {
-    throw new Error('Not implemented');
+    await this.checkoutButton.click();
   }
 
   async continueShopping(): Promise<void> {

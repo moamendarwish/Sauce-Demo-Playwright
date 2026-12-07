@@ -7,14 +7,17 @@ export class CheckoutOverviewPage {
   readonly tax: Locator;
   readonly total: Locator;
 
+  private readonly finishButton: Locator;
+
   constructor(readonly page: Page) {
     this.productList = new ProductListComponent(page);
-    this.itemTotal = page.getByTestId('todo');
-    this.tax = page.getByTestId('todo');
-    this.total = page.getByTestId('todo');
+    this.itemTotal = page.getByTestId('subtotal-label');
+    this.tax = page.getByTestId('tax-label');
+    this.total = page.getByTestId('total-label');
+    this.finishButton = page.getByRole('button', { name: 'Finish' });
   }
 
   async finish(): Promise<void> {
-    throw new Error('Not implemented');
+    await this.finishButton.click();
   }
 }
