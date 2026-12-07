@@ -50,10 +50,9 @@ test.describe('Cart', () => {
     productPage,
     header,
     cartPage,
-    page,
   }) => {
     await inventoryPage.openProduct(backpack.name);
-    await expect(page).toHaveURL(/inventory-item\.html/);
+    await expect(productPage.backButton).toBeVisible();
 
     await productPage.addToCart();
 

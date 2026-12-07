@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
+import { existsSync } from 'node:fs';
 import { STORAGE_STATE } from './test-data/paths';
+
+// Optional local overrides, see .env.example.
+if (existsSync('.env')) process.loadEnvFile();
 
 const isCI = !!process.env.CI;
 
