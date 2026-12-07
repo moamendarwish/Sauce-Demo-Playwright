@@ -25,10 +25,11 @@ test.describe('Inventory', () => {
     });
   }
 
-  test('shows product details', async ({ inventoryPage, productPage }) => {
+  test('shows product details', async ({ inventoryPage, productPage, page }) => {
     const product = products.onesie;
 
     await inventoryPage.openProduct(product.name);
+    await expect(page).toHaveURL(/inventory-item\.html/);
 
     await expect(productPage.name).toHaveText(product.name);
     await expect(productPage.description).toHaveText(product.description);
