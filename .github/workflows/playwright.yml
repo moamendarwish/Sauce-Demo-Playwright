@@ -40,7 +40,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      # The auth setup project always runs on Chromium, so every job needs it.
+      - run: npx playwright install --with-deps chromium ${{ matrix.browser }}
       - run: npx playwright test --project=${{ matrix.browser }}
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
