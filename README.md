@@ -1,6 +1,6 @@
 # Swag Labs E2E Tests with Playwright
 
-[![Playwright Tests](https://github.com/YOUR_GITHUB_USERNAME/Sauce-Demo-Playwright/actions/workflows/playwright.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/Sauce-Demo-Playwright/actions/workflows/playwright.yml)
+[![Playwright Tests](https://github.com/moamendarwish/Sauce-Demo-Playwright/actions/workflows/playwright.yml/badge.svg)](https://github.com/moamendarwish/Sauce-Demo-Playwright/actions/workflows/playwright.yml)
 
 End-to-end test framework for [saucedemo.com](https://www.saucedemo.com), written in TypeScript with the Page Object Model, and authored with [Playwright CLI](https://github.com/microsoft/playwright-cli) skills and Claude Code.
 
