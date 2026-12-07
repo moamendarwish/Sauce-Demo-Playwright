@@ -1,20 +1,27 @@
 import type { Locator, Page } from '@playwright/test';
+import { ROUTES } from '../../test-data/paths';
 import type { User } from '../../test-data/users';
 
 export class LoginPage {
+  readonly usernameInput: Locator;
+  readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly errorMessage: Locator;
 
   constructor(readonly page: Page) {
-    this.loginButton = page.getByTestId('todo');
-    this.errorMessage = page.getByTestId('todo');
+    this.usernameInput = page.getByRole('textbox', { name: 'Username' });
+    this.passwordInput = page.getByRole('textbox', { name: 'Password' });
+    this.loginButton = page.getByRole('button', { name: 'Login' });
+    this.errorMessage = page.getByTestId('error');
   }
 
   async goto(): Promise<void> {
-    throw new Error('Not implemented');
+    await this.page.goto(ROUTES.login);
   }
 
-  async login(_user: User): Promise<void> {
-    throw new Error('Not implemented');
+  async login({ username, password }: User): Promise<void> {
+    await this.usernameInput.fill(username);
+    await this.passwordInput.fill(password);
+    await this.loginButton.click();
   }
 }
