@@ -26,6 +26,25 @@ End-to-end test framework for [saucedemo.com](https://www.saucedemo.com), writte
 
 ## Getting started
 
+### With Docker (no Node.js or browsers needed)
+
+Requires only [Docker](https://docs.docker.com/get-docker/).
+
+```bash
+docker compose run --rm --build tests
+```
+
+This builds an image from the official Playwright image (Node.js plus Chromium, Firefox and WebKit) and runs the whole suite. The HTML report is written to `playwright-report/` on your machine; open `playwright-report/index.html` in a browser, or run `npx playwright show-report` if you have Node.js. Anything after `tests` is passed to `playwright test`:
+
+```bash
+docker compose run --rm --build tests --project=chromium
+docker compose run --rm --build tests --grep @smoke
+```
+
+A `.env` file, if you have one, is picked up automatically.
+
+### Locally
+
 Requires Node.js 20.12 or newer.
 
 ```bash
