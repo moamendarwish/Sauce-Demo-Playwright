@@ -1,0 +1,13 @@
+services:
+  tests:
+    build: .
+    image: sauce-demo-playwright
+    init: true
+    # Recommended for Chromium so it does not run out of shared memory.
+    ipc: host
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
